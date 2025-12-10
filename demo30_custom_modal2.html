@@ -1,0 +1,57 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+	<style>
+#overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  animation: fade 1.5s;
+}
+#modal {
+  background: white;
+  width: 280px;
+  padding: 20px;
+  margin: 100px auto;
+  border-radius: 8px;
+  animation: pop 0.3s;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pop {
+  from { transform: scale(0.7); }
+  to { transform: scale(1); }
+}
+</style>
+
+</head>
+<body>
+
+<button onclick="openModal()">Open Modal</button>
+
+<div id="overlay">
+  <div id="modal">
+    <h3>Basic Modal</h3>
+    <p>This is a custom modal.</p>
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script>
+function openModal() {
+  document.getElementById("overlay").style.display = "block";
+}
+function closeModal() {
+  document.getElementById("overlay").style.display = "none";
+}
+</script>
+
+</body>
+</html>

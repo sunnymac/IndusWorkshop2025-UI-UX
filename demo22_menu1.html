@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+#menu {
+  display: none;
+  background: #ddd;
+  padding: 10px;
+  width: 150px;
+  border: 1px solid #aaa;
+}
+button {
+  margin-bottom: 5px;
+}
+</style>
+</head>
+<body>
+
+<button onclick="toggleMenu()">Toggle Menu</button>
+
+<div id="menu">
+  <p>Home</p>
+  <p>About</p>
+  <p>Contact</p>
+</div>
+
+<script>
+function toggleMenu() {
+  let menu = document.getElementById("menu");
+  if (menu.style.display === "none") {
+    menu.style.display = "block";
+  } else {
+    menu.style.display = "none";
+  }
+}
+</script>
+
+</body>
+</html>

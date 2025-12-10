@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Form Validation Without CSS</title>
+</head>
+<body>
+
+<h2>Registration Form </h2>
+
+<form id="myForm">
+
+    <fieldset>
+        <legend><b>Account Details</b></legend>
+
+        <label>Username (letters & numbers only, 4–12 chars)</label><br>
+        <input type="text" id="username"><br>
+        <small id="usernameError"></small><br><br>
+
+        <label>Email</label><br>
+        <input type="text" id="email"><br>
+        <small id="emailError"></small><br><br>
+
+        <label>Password (1 uppercase, 1 lowercase, 1 number)</label><br>
+        <input type="password" id="password"><br>
+        <small id="passwordError"></small><br><br>
+
+        <label>Confirm Password</label><br>
+        <input type="password" id="confirmPassword"><br>
+        <small id="confirmPasswordError"></small><br><br>
+    </fieldset>
+
+    <br>
+
+    <fieldset>
+        <legend><b>Personal Details</b></legend>
+
+        <label>Age (18–60)</label><br>
+        <input type="number" id="age"><br>
+        <small id="ageError"></small><br><br>
+
+        <label>Country</label><br>
+        <select id="country">
+            <option value="">-- Select Country --</option>
+            <option value="usa">USA</option>
+            <option value="india">India</option>
+            <option value="uk">UK</option>
+        </select><br>
+        <small id="countryError"></small><br><br>
+
+        <label>Gender</label><br>
+        <table>
+            <tr>
+                <td><input type="radio" name="gender" value="male"></td>
+                <td>Male</td>
+                <td><input type="radio" name="gender" value="female"></td>
+                <td>Female</td>
+            </tr>
+        </table>
+        <small id="genderError"></small><br><br>
+
+        <input type="checkbox" id="terms">
+        I agree to terms & conditions<br>
+        <small id="termsError"></small><br><br>
+    </fieldset>
+
+    <br>
+
+    <button type="submit">Submit</button>
+</form>
+
+
+<script>
+document.getElementById("myForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let isValid = true;
+
+    // Get values
+    let username = document.getElementById("username").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+    let confirmPassword = document.getElementById("confirmPassword").value.trim();
+    let age = document.getElementById("age").value.trim();
+    let country = document.getElementById("country").value;
+    let gender = document.querySelector('input[name="gender"]:checked');
+    let terms = document.getElementById("terms").checked;
+
+    // Clear errors
+    document.querySelectorAll("small").forEach(s => s.innerHTML = "");
+
+    // Username
+    let usernamePattern = /^[A-Za-z0-9]{4,12}$/;
+    if (!usernamePattern.test(username)) {
+        document.getElementById("usernameError").innerHTML =
+            "Username must be 4–12 characters (letters & numbers only)";
+        isValid = false;
+    }
+
+    // Email
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(email)) {
+        document.getElementById("emailError").innerHTML = "Enter a valid email";
+        isValid = false;
+    }
+
+    // Password
+    let passPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/;
+    if (!passPattern.test(password)) {
+        document.getElementById("passwordError").innerHTML =
+            "Password must contain uppercase, lowercase, number (min 6 chars)";
+        isValid = false;
+    }
+
+    // Confirm Password
+    if (password !== confirmPassword) {
+        document.getElementById("confirmPasswordError").innerHTML =
+            "Passwords do not match";
+        isValid = false;
+    }
+
+    // Age
+    if (!(age >= 18 && age <= 60)) {
+        document.getElementById("ageError").innerHTML =
+            "Age must be between 18 and 60";
+        isValid = false;
+    }
+
+    // Country
+    if (!country) {
+        document.getElementById("countryError").innerHTML =
+            "Please select a country";
+        isValid = false;
+    }
+
+    // Gender
+    if (!gender) {
+        document.getElementById("genderError").innerHTML =
+            "Please select your gender";
+        isValid = false;
+    }
+
+    // Terms
+    if (!terms) {
+        document.getElementById("termsError").innerHTML =
+            "You must agree to continue";
+        isValid = false;
+    }
+
+    // Final
+    if (isValid) {
+        alert("Form submitted successfully!");
+    }
+
+});
+</script>
+
+</body>
+</html>

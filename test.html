@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Timer — Classic + Glassmorphism</title>
+
+<style>
+  body {
+    margin: 0;
+    background: #111;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    padding-top: 20px;
+    transition: background 0.5s ease;
+  }
+
+  /* THEME SELECTOR */
+  #menu {
+    margin-bottom: 20px;
+  }
+
+  select {
+    font-size: 1.3em;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 8px;
+  }
+
+  /* CONTROLS */
+  #controls {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  input {
+    font-size: 1.2em;
+    padding: 8px 10px;
+    width: 80px;
+    text-align: center;
+    border-radius: 8px;
+    border: none;
+  }
+
+  button {
+    font-size: 1.2em;
+    padding: 10px 15px;
+    cursor: pointer;
+    border-radius: 8px;
+    border: none;
+  }
+
+  /* TIMER */
+  #timer {
+    display: flex;
+    gap: 15px;
+    font-size: 14vw;
+    height: 17vw;
+    align-items: center;
+    margin-top: 10px;
+  }
+
+  .digit {
+    width: 0.8em;
+    height: 1em;
+    overflow: hidden;
+    position: relative;
+    border: 4px solid #444;
+    border-radius: 20px;
+    background: #222;
+    box-shadow: 0 0 10px #000 inset;
+    transition: all 0.4s ease;
+  }
+
+  .roll {
+    position: absolute;
+    width: 100%;
+    transition: transform 0.35s cubic-bezier(.22, .61, .36, 1);
+  }
+
+  .roll div {
+    height: 1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+  }
+
+  /* CELEBRATION PARTICLES */
+  .effect {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    pointer-events: none;
+  }
+
+  @keyframes explode {
+    0%   { transform: translate(0,0) scale(1); opacity:1; }
+    100% { transform: translate(var(--x), var(--y)) scale(0); opacity:0; }
+  }
+
+  /* ---------- THEMES ---------- */
+
+  /* CLASSIC */
+  .theme-classic body {
+    background: #111;
+  }
+
+  .theme-classic .digit {
+    border-color: #444;
+    background: #222;
+    box-shadow: 0 0 10px #000 inset;
+  }
+
+  /* GLASSMORPHISM */
+  .theme-glass body {
+    background: linear-gradient(135deg, #4e5a7a, #141428);
+  }
+
+  .theme-glass .digit {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 22px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow:
+      0 4px 20px rgba(0,0,0,0.25),
+      0 0 25px rgba(255,255,255,0.2) inset;
+  }
+
+  .theme-glass #timer {
+    text-shadow:
+      0 0 8px rgba(255,255,255,0.5),
+      0 0 20px rgba(255,255,255,0.3);
+  }
+
+</style>
+</head>
+
+<body class="theme-classic">
+
+<!-- THEME MENU -->
+<div id="menu">
+  <select id="themeSelect" onchange="changeTheme()">
+    <option value="classic">Classic</option>
+    <option value="glass">🧊 Glassmorphism</option>
+  </select>
+</div>
+
+<!-- CONTROLS -->
+<div id="controls">
+  <input id="hh" type="number" placeholder="HH">
+  <input id="mm" type="number" placeholder="MM" min="0" max="59">
+  <input id="ss" type="number" placeholder="SS" min="0" max="59">
+
+  <button onclick="startTimer()">Start</button>
+  <button onclick="addTime()">+10s</button>
+  <button onclick="pauseTimer()" id="pauseBtn">Pause</button>
+  <button onclick="stopTimer()">Stop</button>
+</div>
+
+<!-- TIMER -->
+<div id="timer">
+  <div class="digit"><div class="roll" id="h1"></div></div>
+  <div class="digit"><div class="roll" id="h2"></div></div>
+  <div>:</div>
+  <div class="digit"><div class="roll" id="m1"></div></div>
+  <div class="digit"><div class="roll" id="m2"></div></div>
+  <div>:</div>
+  <div class="digit"><div class="roll" id="s1"></div></div>
+  <div class="digit"><div class="roll" id="s2"></div></div>
+</div>
+
+<script>
+/* ---------------- CORE TIMER LOGIC ---------------- */
+
+let timeLeft = 0;
+let countdown = null;
+let paused = false;
+
+const digits = ["h1","h2","m1","m2","s1","s2"];
+
+/* Build 0–9 rollers */
+digits.forEach(id => {
+  const roll = document.getElementById(id);
+  for (let i = 0; i <= 9; i++) {
+    const d = document.createElement("div");
+    d.textContent = i;
+    roll.appendChild(d);
+  }
+});
+
+function setDigit(id, value) {
+  document.getElementById(id).style.transform = `translateY(-${value}em)`;
+}
+
+function updateDisplay(sec) {
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+
+  setDigit("h1", Math.floor(h / 10));
+  setDigit("h2", h % 10);
+  setDigit("m1", Math.floor(m / 10));
+  setDigit("m2", m % 10);
+  setDigit("s1", Math.floor(s / 10));
+  setDigit("s2", s % 10);
+}
+
+function disableInputs(disabled) {
+  hh.disabled = mm.disabled = ss.disabled = disabled;
+}
+
+/* ----------- TIMER BUTTONS ----------- */
+
+function startTimer() {
+  const h = parseInt(hh.value) || 0;
+  const m = parseInt(mm.value) || 0;
+  const s = parseInt(ss.value) || 0;
+
+  timeLeft = h * 3600 + m * 60 + s;
+  if (timeLeft <= 0) return alert("Enter a valid time.");
+
+  updateDisplay(timeLeft);
+  paused = false;
+  pauseBtn.textContent = "Pause";
+
+  disableInputs(true);
+
+  clearInterval(countdown);
+  countdown = setInterval(() => {
+    if (!paused) {
+      timeLeft--;
+      updateDisplay(timeLeft);
+
+      if (timeLeft <= 0) {
+        clearInterval(countdown);
+        celebrate();
+        disableInputs(false);
+      }
+    }
+  }, 1000);
+}
+
+function addTime() {
+  if (!countdown) return;
+  timeLeft += 10;
+  updateDisplay(timeLeft);
+}
+
+function pauseTimer() {
+  if (!countdown) return;
+  paused = !paused;
+  pauseBtn.textContent = paused ? "Resume" : "Pause";
+}
+
+function stopTimer() {
+  clearInterval(countdown);
+  countdown = null;
+  timeLeft = 0;
+  updateDisplay(0);
+  disableInputs(false);
+  pauseBtn.textContent = "Pause";
+}
+
+/* ---------------- THEMES ---------------- */
+
+function changeTheme() {
+  const theme = themeSelect.value;
+  document.body.className = "theme-" + theme;
+}
+
+/* ---------------- CELEBRATION ---------------- */
+
+function celebrate() {
+  for (let i = 0; i < 70; i++) {
+    const dot = document.createElement("div");
+    dot.classList.add("effect");
+
+    dot.style.width = "12px";
+    dot.style.height = "12px";
+    dot.style.borderRadius = "50%";
+
+    dot.style.background = `hsl(${Math.random()*360}, 80%, 60%)`;
+    dot.style.setProperty("--x", (Math.random()*800 - 400) + "px");
+    dot.style.setProperty("--y", (Math.random()*800 - 400) + "px");
+
+    dot.style.animation = "explode 1.3s ease-out forwards";
+    document.body.appendChild(dot);
+    setTimeout(() => dot.remove(), 1300);
+  }
+}
+
+</script>
+
+</body>
+</html>

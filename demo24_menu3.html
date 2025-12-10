@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.section {
+  background: #ccc;
+  padding: 10px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+.content {
+  display: none;
+  padding: 10px;
+  background: #eee;
+}
+</style>
+</head>
+<body>
+
+<div class="section" onclick="toggleContent('c1')">Section 1</div>
+<div id="c1" class="content">This is section 1 content.</div>
+
+<div class="section" onclick="toggleContent('c2')">Section 2</div>
+<div id="c2" class="content">This is section 2 content.</div>
+
+<div class="section" onclick="toggleContent('c3')">Section 3</div>
+<div id="c3" class="content">This is section 3 content.</div>
+
+<script>
+function toggleContent(id) {
+  let content = document.getElementById(id);
+  content.style.display =
+    content.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>

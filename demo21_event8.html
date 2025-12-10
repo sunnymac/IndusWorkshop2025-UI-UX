@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<input id="myInput"
+       onfocus="highlight(this)"
+       onblur="removeHighlight(this)"
+       placeholder="Click here">
+
+<script>
+function highlight(element) {
+  element.style.backgroundColor = "yellow";
+}
+
+function removeHighlight(element) {
+  element.style.backgroundColor = "white";
+}
+</script>
+
+</body>
+</html>

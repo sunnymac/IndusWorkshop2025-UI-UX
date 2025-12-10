@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+<P> Double click </p>
+<div id="box"
+     ondblclick="toggleSize()"
+     style="width:80px;height:80px;background:red;">
+</div>
+
+<script>
+let big = false;
+
+function toggleSize() {
+  let box = document.getElementById("box");
+  if (big) {
+    box.style.width = "80px";
+    box.style.height = "80px";
+  } else {
+    box.style.width = "150px";
+    box.style.height = "150px";
+  }
+  big = !big;
+}
+</script>
+
+</body>
+</html>

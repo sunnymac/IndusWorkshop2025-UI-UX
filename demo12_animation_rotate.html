@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    #box {
+      width: 80px;
+      height: 80px;
+      background-color: teal;
+      margin-top: 40px;
+      margin-left: 40px;
+      transition: transform 0.1s linear;  /* smooth rotation */
+    }
+  </style>
+</head>
+<body>
+
+<h3>Rotate Box Animation</h3>
+
+<button onclick="rotateClockwise()">Rotate Clockwise</button>
+<button onclick="rotateAntiClockwise()">Rotate Anti-Clockwise</button>
+
+<div id="box"></div>
+
+<script>
+  let angle = 0; // starting angle
+  let rotateInterval; // for continuous animation
+
+  function rotateClockwise() {
+    clearInterval(rotateInterval); // stop previous animation
+    rotateInterval = setInterval(() => {
+      angle += 5;          // rotate 5° per frame
+      document.getElementById("box").style.transform =
+        "rotate(" + angle + "deg)";
+    }, 50);
+  }
+
+  function rotateAntiClockwise() {
+    clearInterval(rotateInterval);
+    rotateInterval = setInterval(() => {
+      angle -= 5;          // rotate -5° per frame
+      document.getElementById("box").style.transform =
+        "rotate(" + angle + "deg)";
+    }, 50);
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<div id="box"
+     onmouseover="highlight()"
+     onmouseout="removeHighlight()"
+     style="width:100px;height:100px;background:lightblue;">
+</div>
+
+<script>
+function highlight() {
+  document.getElementById("box").style.background = "orange";
+}
+function removeHighlight() {
+  document.getElementById("box").style.background = "lightblue";
+}
+</script>
+
+</body>
+</html>

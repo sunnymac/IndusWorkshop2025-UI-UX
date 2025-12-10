@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+#sidebar {
+  width: 200px;
+  height: 100%;
+  background: #444;
+  color: white;
+  position: fixed;
+  left: -200px;
+  top: 0;
+  padding: 20px;
+  transition: left 0.3s;
+  z-index: 1; /* Sidebar underneath button */
+}
+
+#btn {
+  margin: 20px;
+  position: fixed;     /* keep button fixed */
+  top: 10px;
+  left: 10px;
+  z-index: 2;          /* button appears on TOP */
+}
+</style>
+</head>
+<body>
+
+<button id="btn" onclick="toggleSidebar()">☰ Menu</button>
+
+<div id="sidebar">
+  <h3>Menu</h3>
+  <p>Home</p>
+  <p>Gallery</p>
+  <p>Contact</p>
+</div>
+
+<script>
+let open = false;
+
+function toggleSidebar() {
+  let bar = document.getElementById("sidebar");
+
+  if (!open) {
+    bar.style.left = "0px";
+  } else {
+    bar.style.left = "-200px";
+  }
+
+  open = !open;
+}
+</script>
+
+</body>
+</html>

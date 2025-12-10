@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+#dropdown {
+  background: lightgray;
+  width: 150px;
+  padding: 10px;
+}
+
+#items {
+  display: none;
+  background: #eee;
+  padding: 10px;
+  border: 1px solid #aaa;
+}
+</style>
+</head>
+<body>
+
+<div id="dropdown" onmouseover="openMenu()" onmouseout="closeMenu()">
+  Menu ▼
+  
+  <div id="items">
+    <p>Profile</p>
+    <p>Settings</p>
+    <p>Logout</p>
+  </div>
+</div>
+
+<script>
+function openMenu() {
+  document.getElementById("items").style.display = "block";
+}
+
+function closeMenu() {
+  document.getElementById("items").style.display = "none";
+}
+</script>
+
+</body>
+</html>

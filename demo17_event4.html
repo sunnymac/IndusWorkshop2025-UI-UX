@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<input id="name" oninput="updateText()" placeholder="Type something...">
+<p id="output"></p>
+
+<script>
+function updateText() {
+  let text = document.getElementById("name").value;
+  document.getElementById("output").innerHTML = text;
+}
+</script>
+
+</body>
+</html>
